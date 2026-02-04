@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Tutoring Calculator";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Basketball Tutoring Calculator</h1>
+    <p class="lead">See how much it would cost for personalized coaching</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="hours" class="form-label">Number of hours you need</label>
+                    <input type="text" id="hours" class="form-control" placeholder="Enter hours (e.g. 5)"/>
+                    <div id="hoursError" class="text-danger small mt-1" style="display: none;">Please enter a valid positive number.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="rate" class="form-label">Hourly rate (per hour)</label>
+                    <input type="text" id="rate" class="form-control bg-light" value="$25.00" readonly/>
+                </div>
+                <div class="mb-3">
+                    <button type="button" id="calculateBtn" class="btn btn-primary w-100">Calculate Total</button>
+                </div>
+                <div class="mb-0">
+                    <label for="total" class="form-label">Total</label>
+                    <input type="text" id="total" class="form-control bg-light" value="" readonly placeholder="Total will appear here"/>
+                </div>
+            </div>
+        </div>
+        <p class="text-center mt-3">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Back to Home</a>
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/calculator.js" asp-append-version="true"></script>
+}
